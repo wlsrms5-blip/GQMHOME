@@ -210,12 +210,13 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
  <p class="sub">먼저 체험판으로 써 보고, 맞다고 느끼면 정식판을 구매하세요.</p>
  <div class="two">
   <div class="plan"><h3>체험판</h3><div class="price">무료</div>
-   <ul><li>프로젝트 1개</li><li>프로젝트당 빌드 3개, 테스트 케이스 25개, 결함 25개</li><li>자동 분석·케이스 생성, 분석 단어 설정, 기법 지정 사용 가능</li><li>백업 저장·복원 사용 가능</li><li>리포트에 체험판 워터마크 표시</li><li>자동화 결과는 분석·미리보기만 가능</li><li>기기 간 동기화와 백업 외 내보내기(CSV·Excel·HTML·ics 등) 제한</li></ul>
+   <ul><li>웹 페이지 접속 형태 (네트워크 연결 필수)</li><li>프로젝트 1개</li><li>프로젝트당 빌드 3개, 테스트 케이스 25개, 결함 25개</li><li>자동 분석·케이스 생성, 분석 단어 설정, 기법 지정 사용 가능</li><li>백업 저장·복원 사용 가능</li><li>리포트에 체험판 워터마크 표시</li><li>자동화 결과는 분석·미리보기만 가능</li><li>기기 간 동기화와 백업 외 내보내기(CSV·Excel·HTML·ics 등) 제한</li></ul>
    <a class="btn sec js-trial" href="#">체험판 열기</a></div>
   <div class="plan pro"><h3>정식판</h3><div class="price" id="priceText">가격은 곧 공개됩니다</div>
-   <ul><li>체험판의 개수 제한 해제</li><li>기기 간 동기화(파일·직접 연결) 사용</li><li>CSV·Excel·HTML·ics 등 내보내기 사용</li><li>리포트 워터마크 없음</li><li>자동화 결과 적용 가능</li></ul>
+   <ul><li>별도 설치 없이 쓰는 단독 파일 제공 (일부 통신 기능 외 오프라인 사용 가능)</li><li>체험판의 개수 제한 해제</li><li>기기 간 동기화(파일·직접 연결) 사용</li><li>CSV·Excel·HTML·ics 등 내보내기 사용</li><li>리포트 워터마크 없음</li><li>자동화 결과 적용 가능</li></ul>
    <a class="btn pri js-buy" href="#">정식판 구매하기</a></div>
  </div>
+ <div class="note"><b>체험판·정식판 이용 및 설치 안내</b><br>• <b>체험판</b>: 파일 제공이 아닌 웹 페이지 접속 형태로 제공되므로 <b>네트워크 연결이 필수</b>입니다. 필요 시 모바일 기기에서 앱 형태로 설치해 사용할 수 있습니다. (Android: 브라우저 메뉴 → 설치 및 바로가기 &gt; 설치 / iOS: 공유 → 홈 화면에 추가)<br>• <b>정식판</b>: 별도의 설치 과정이 필요 없는 <b>단독 파일 형태로 제공</b>되며, 기기 간 직접 연결·API 테스트 등 일부 통신 기능을 제외하면 <b>네트워크 없이도 사용</b>할 수 있습니다.</div>
  <p class="sub" style="margin-top:16px">체험판 데이터는 백업 파일로 저장해 정식판에서 불러올 수 있습니다. 업데이트 제공 기간 등 구매 조건은 구매 페이지와 약관을 확인해 주세요.</p>
 </div></section>
 
@@ -241,8 +242,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
 
 <section id="faq"><div class="wrap">
  <h2>자주 묻는 질문</h2>
- <details><summary>설치해야 하나요?</summary><div class="body">아니요. 브라우저에서 링크를 열면 됩니다. 폰과 PC 모두 같은 방식입니다. iOS는 <b>HTTPS 주소로 열어야</b> 하며, 파일 앱 미리보기에서는 동작하지 않습니다.</div></details>
- <details><summary>인터넷이 없어도 쓸 수 있나요?</summary><div class="body">앱은 별도 서버 없이 동작하며, 케이스 작성·실행 기록·결함 등록에 인터넷 연결이 필요하지 않습니다. 다만 주소(HTTPS)로 여는 환경에서는 페이지를 처음 불러올 때 인터넷이 필요하고, 오프라인에서 다시 여는 동작은 브라우저의 캐시 상태에 따라 달라질 수 있습니다. 기기 간 직접 연결과 API 테스트처럼 통신이 필요한 기능은 연결이 필요합니다.</div></details>
+ <details><summary>설치해야 하나요?</summary><div class="body">아니요. 체험판과 정식판 모두 별도 설치가 필요 없습니다.<ul><li><b>체험판</b>: 웹 페이지 형태로 제공되어 브라우저에서 링크만 열면 바로 사용할 수 있습니다. 필요 시 앱 형태로 설치해 쓰는 것도 가능합니다. (Android: 브라우저 메뉴 → 설치 및 바로가기 &gt; 설치 / iOS: 공유 → 홈 화면에 추가, <b>HTTPS 주소</b>로 열어야 하며 파일 앱 미리보기에서는 동작하지 않습니다)</li><li><b>정식판</b>: 별도의 단독 파일 형태로 제공되며, 설치 없이 브라우저로 열기만 하면 폰과 PC 모두에서 사용할 수 있습니다.</li></ul></div></details>
+ <details><summary>인터넷이 없어도 쓸 수 있나요?</summary><div class="body"><ul><li><b>체험판</b>: 파일 제공이 아닌 웹 페이지 접속 형태이므로 <b>네트워크(인터넷) 연결이 필수</b>입니다.</li><li><b>정식판</b>: 별도 파일로 제공되어 기기 간 직접 연결이나 API 테스트 등 일부 통신 기능을 제외하면 <b>네트워크 없이도 사용</b>할 수 있습니다.</li></ul></div></details>
  <details><summary>폰과 PC에서 같이 쓰려면?</summary><div class="body">정식판의 동기화로 프로젝트를 주고받거나, 백업 파일을 불러오면 됩니다. 두 기기의 데이터는 자동으로 합쳐지지 않으며 사용자가 변경 내용을 확인하고 적용하는 방식입니다.</div></details>
  <details><summary>AI가 케이스를 만드나요?</summary><div class="body">AI 모델을 호출하지 않습니다. 한국어 문장 패턴을 규칙으로 분석해 기법을 적용하는 방식이며 모든 처리는 기기 안에서 이뤄집니다. 결과는 초안이므로 검토 후 사용하세요.</div></details>
  <details><summary>영어를 지원하나요?</summary><div class="body">현재는 한국어 화면과 한국어 요구사항 분석만 지원합니다.</div></details>
