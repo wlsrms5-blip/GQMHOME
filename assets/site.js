@@ -1,0 +1,2 @@
+(function(){var r=document.documentElement;try{var t=localStorage.getItem("gqm_theme");if(t)r.setAttribute("data-theme",t)}catch(e){}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-theme-toggle]");if(!b)return;var cur=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");var n=cur==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("gqm_theme",n)}catch(e){}})})();
