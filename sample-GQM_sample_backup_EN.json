@@ -1,0 +1,2489 @@
+{
+ "application": "GAME_QA_MASTER",
+ "version": "1.0.0",
+ "schemaVersion": 3,
+ "exportedAt": "2026-11-12T09:00:00.000Z",
+ "projectName": "[Sample] Starlight Heroes",
+ "database": {
+  "projects": [
+   {
+    "id": "smp-proj",
+    "name": "[Sample] Starlight Heroes",
+    "desc": "A fictional mobile collectible RPG project. This is sample data for trying the app, so feel free to edit or delete it.",
+    "created": "2026-10-05T10:00:00.000Z",
+    "members": [
+     {
+      "id": "smp-m1",
+      "name": "Minjun",
+      "role": "QA"
+     },
+     {
+      "id": "smp-m2",
+      "name": "Seoyeon",
+      "role": "개발"
+     },
+     {
+      "id": "smp-m3",
+      "name": "Jihun",
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "builds": [
+   {
+    "id": "smp-b1",
+    "projectId": "smp-proj",
+    "versionName": "v0.9.0",
+    "phase": "Alpha",
+    "buildStatus": "검증 완료",
+    "buildName": "Alpha Round 1",
+    "buildDate": "2026-10-12",
+    "platform": "Android",
+    "deliverer": "Seoyeon",
+    "baseBuildId": "",
+    "testPurpose": "First verification of core login and combat flow",
+    "note": "First QA build focused on core features",
+    "created": "2026-10-12T09:00:00.000Z",
+    "changes": [
+     {
+      "id": "smp-chg-1",
+      "code": "CHG-001",
+      "type": "신규",
+      "title": "Add guest / social login",
+      "detail": "Supports guest and Google login",
+      "area": "Login",
+      "importance": "높음",
+      "verifyStatus": "검증 완료",
+      "scopeLinks": []
+     },
+     {
+      "id": "smp-chg-2",
+      "code": "CHG-002",
+      "type": "신규",
+      "title": "Auto battle 1.0",
+      "detail": "Auto battle and speed-up features",
+      "area": "Battle",
+      "importance": "높음",
+      "verifyStatus": "검증 완료",
+      "scopeLinks": []
+     }
+    ]
+   },
+   {
+    "id": "smp-b2",
+    "projectId": "smp-proj",
+    "versionName": "v0.9.5",
+    "phase": "Beta",
+    "buildStatus": "검증 완료",
+    "buildName": "Beta Round 1",
+    "buildDate": "2026-10-26",
+    "platform": "멀티",
+    "deliverer": "Seoyeon",
+    "baseBuildId": "smp-b1",
+    "testPurpose": "Full feature verification including gacha, shop and payments",
+    "note": "Includes payment integration (test mode)",
+    "created": "2026-10-26T09:00:00.000Z",
+    "changes": [
+     {
+      "id": "smp-chg-1",
+      "code": "CHG-001",
+      "type": "신규",
+      "title": "Summon (gacha) system",
+      "detail": "Normal / premium summons and pity system",
+      "area": "Gacha",
+      "importance": "높음",
+      "verifyStatus": "검증 완료",
+      "scopeLinks": []
+     },
+     {
+      "id": "smp-chg-2",
+      "code": "CHG-002",
+      "type": "신규",
+      "title": "Shop and in-app purchases",
+      "detail": "Diamond package payments (test mode)",
+      "area": "Shop",
+      "importance": "높음",
+      "verifyStatus": "검증 완료",
+      "scopeLinks": []
+     },
+     {
+      "id": "smp-chg-3",
+      "code": "CHG-003",
+      "type": "수정",
+      "title": "Combat UI improvements",
+      "detail": "Changed skill button layout and cooldown display",
+      "area": "Battle",
+      "importance": "보통",
+      "verifyStatus": "검증 완료",
+      "scopeLinks": []
+     }
+    ]
+   },
+   {
+    "id": "smp-b3",
+    "projectId": "smp-proj",
+    "versionName": "v1.0.0-RC1",
+    "phase": "RC",
+    "buildStatus": "진행 중",
+    "buildName": "Release Candidate 1",
+    "buildDate": "2026-11-09",
+    "platform": "멀티",
+    "deliverer": "Seoyeon",
+    "baseBuildId": "smp-b2",
+    "testPurpose": "Verify bug fixes and run regression tests",
+    "note": "Includes Beta bug fixes",
+    "created": "2026-11-09T09:00:00.000Z",
+    "changes": [
+     {
+      "id": "smp-chg-1",
+      "code": "CHG-001",
+      "type": "버그수정",
+      "title": "Fix summon pity counter bug",
+      "detail": "Fixed pity counter resetting on reconnect",
+      "area": "Gacha",
+      "importance": "높음",
+      "verifyStatus": "미검증",
+      "scopeLinks": []
+     },
+     {
+      "id": "smp-chg-2",
+      "code": "CHG-002",
+      "type": "버그수정",
+      "title": "Fix duplicate reward on payment receipt",
+      "detail": "Prevent duplicate reward when retrying after a network drop",
+      "area": "Shop",
+      "importance": "높음",
+      "verifyStatus": "미검증",
+      "scopeLinks": []
+     },
+     {
+      "id": "smp-chg-3",
+      "code": "CHG-003",
+      "type": "수정",
+      "title": "Change mailbox sorting",
+      "detail": "Show claimable mail at the top",
+      "area": "Lobby",
+      "importance": "낮음",
+      "verifyStatus": "미검증",
+      "scopeLinks": []
+     }
+    ]
+   }
+  ],
+  "schedules": [],
+  "tests": [
+   {
+    "id": "smp-t01",
+    "projectId": "smp-proj",
+    "screen": "Login",
+    "feature": "Guest Login",
+    "type": "기능 테스트",
+    "name": "Start as a new guest",
+    "tester": "Minjun",
+    "steps": "Launch app → select [Start as Guest]",
+    "expected": "Enters the tutorial and a guest account is created",
+    "version": "1.0",
+    "created": "2026-10-08T11:00:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:00:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Login > Guest Login] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t02",
+    "projectId": "smp-proj",
+    "screen": "Login",
+    "feature": "Social Login",
+    "type": "기능 테스트",
+    "name": "Log in with Google account",
+    "tester": "Minjun",
+    "steps": "Select [Log in with Google] and authenticate",
+    "expected": "Enters the lobby and existing progress data is loaded",
+    "version": "1.0",
+    "created": "2026-10-08T11:01:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:01:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Login > Social Login] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t03",
+    "projectId": "smp-proj",
+    "screen": "Login",
+    "feature": "Social Login",
+    "type": "네트워크 테스트",
+    "name": "Network drop during login",
+    "tester": "Minjun",
+    "steps": "Switch to airplane mode right after the login request",
+    "expected": "An error popup and a retry button are shown",
+    "version": "1.0",
+    "created": "2026-10-08T11:02:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:02:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Login > Social Login] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t04",
+    "projectId": "smp-proj",
+    "screen": "Lobby",
+    "feature": "Main Screen",
+    "type": "UI 테스트",
+    "name": "Check currency display",
+    "tester": "Minjun",
+    "steps": "Enter the lobby and check the top currencies (gold, diamonds)",
+    "expected": "Amounts match the server values and unit formatting is correct",
+    "version": "1.0",
+    "created": "2026-10-08T11:03:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:03:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Lobby > Main Screen] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t05",
+    "projectId": "smp-proj",
+    "screen": "Lobby",
+    "feature": "Mailbox",
+    "type": "기능 테스트",
+    "name": "Claim all mail",
+    "tester": "Minjun",
+    "steps": "Mailbox → select [Claim All]",
+    "expected": "All claimable rewards are granted and the list refreshes",
+    "version": "1.0",
+    "created": "2026-10-08T11:04:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:04:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Lobby > Mailbox] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Fail"
+   },
+   {
+    "id": "smp-t06",
+    "projectId": "smp-proj",
+    "screen": "Lobby",
+    "feature": "Attendance Rewards",
+    "type": "기능 테스트",
+    "name": "Claim daily attendance reward",
+    "tester": "Minjun",
+    "steps": "Select [Claim] in the attendance reward popup",
+    "expected": "Today's reward is granted only once and tomorrow's becomes active",
+    "version": "1.0",
+    "created": "2026-10-08T11:05:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:05:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Lobby > Attendance Rewards] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t07",
+    "projectId": "smp-proj",
+    "screen": "Battle",
+    "feature": "Stage Progress",
+    "type": "전투 테스트",
+    "name": "Clear Stage 1-1",
+    "tester": "Minjun",
+    "steps": "Enter Stage 1-1 and finish the battle",
+    "expected": "After the victory scene, star rating and rewards are granted",
+    "version": "1.0",
+    "created": "2026-10-08T11:06:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:06:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Battle > Stage Progress] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t08",
+    "projectId": "smp-proj",
+    "screen": "Battle",
+    "feature": "Stage Progress",
+    "type": "전투 테스트",
+    "name": "Retry after defeat",
+    "tester": "Minjun",
+    "steps": "End the battle with all heroes defeated",
+    "expected": "The defeat screen appears and [Retry] works",
+    "version": "1.0",
+    "created": "2026-10-08T11:07:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:07:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Battle > Stage Progress] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t09",
+    "projectId": "smp-proj",
+    "screen": "Battle",
+    "feature": "Auto Battle",
+    "type": "기능 테스트",
+    "name": "Auto battle ON/OFF",
+    "tester": "Minjun",
+    "steps": "Toggle the [AUTO] button during battle",
+    "expected": "Skills are used automatically when ON and switch to manual when OFF",
+    "version": "1.0",
+    "created": "2026-10-08T11:08:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:08:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Battle > Auto Battle] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t10",
+    "projectId": "smp-proj",
+    "screen": "Battle",
+    "feature": "Speed-up",
+    "type": "기능 테스트",
+    "name": "Change battle speed",
+    "tester": "Minjun",
+    "steps": "Select the speed button in order 1x → 2x → 3x",
+    "expected": "Battle speed changes and the setting persists in the next battle",
+    "version": "1.0",
+    "created": "2026-10-08T11:09:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:09:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Battle > Speed-up] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t11",
+    "projectId": "smp-proj",
+    "screen": "Battle",
+    "feature": "Skills",
+    "type": "전투 테스트",
+    "name": "Skill cooldown display",
+    "tester": "Minjun",
+    "steps": "Use a skill and check the cooldown",
+    "expected": "The cooldown is displayed and the skill is reusable after it ends",
+    "version": "1.0",
+    "created": "2026-10-08T11:10:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:10:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Battle > Skills] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Fail"
+   },
+   {
+    "id": "smp-t12",
+    "projectId": "smp-proj",
+    "screen": "Battle",
+    "feature": "Skills",
+    "type": "전투 테스트",
+    "name": "Ultimate gauge charging",
+    "tester": "Minjun",
+    "steps": "Charge the gauge with normal attacks and taking hits",
+    "expected": "The gauge increases as specified and the ultimate activates when full",
+    "version": "1.0",
+    "created": "2026-10-08T11:11:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:11:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Battle > Skills] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t13",
+    "projectId": "smp-proj",
+    "screen": "Gacha",
+    "feature": "Summon",
+    "type": "기능 테스트",
+    "name": "Normal summon x1",
+    "tester": "Minjun",
+    "steps": "Perform one normal summon",
+    "expected": "Currency is deducted and one hero is obtained",
+    "version": "1.0",
+    "created": "2026-10-08T11:12:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:12:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Gacha > Summon] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t14",
+    "projectId": "smp-proj",
+    "screen": "Gacha",
+    "feature": "Summon",
+    "type": "기능 테스트",
+    "name": "Premium summon x10",
+    "tester": "Minjun",
+    "steps": "Perform ten premium summons",
+    "expected": "Currency is deducted exactly and ten results are shown",
+    "version": "1.0",
+    "created": "2026-10-08T11:13:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:13:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Gacha > Summon] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t15",
+    "projectId": "smp-proj",
+    "screen": "Gacha",
+    "feature": "Pity System",
+    "type": "데이터 테스트",
+    "name": "Pity counter accumulation",
+    "tester": "Minjun",
+    "steps": "Repeat summons and check the pity counter",
+    "expected": "The count accumulates exactly and persists after reconnecting",
+    "version": "1.0",
+    "created": "2026-10-08T11:14:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:14:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Gacha > Pity System] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t16",
+    "projectId": "smp-proj",
+    "screen": "Gacha",
+    "feature": "Summon",
+    "type": "UI 테스트",
+    "name": "Skip summon animation",
+    "tester": "Minjun",
+    "steps": "Select [SKIP] during the summon animation",
+    "expected": "The animation is skipped and the result screen appears immediately",
+    "version": "1.0",
+    "created": "2026-10-08T11:15:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:15:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Gacha > Summon] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t17",
+    "projectId": "smp-proj",
+    "screen": "Shop",
+    "feature": "Packages",
+    "type": "기능 테스트",
+    "name": "Buy a diamond package",
+    "tester": "Minjun",
+    "steps": "Shop → select a diamond package → proceed to payment (test mode)",
+    "expected": "Diamonds are granted after payment and the receipt is recorded",
+    "version": "1.0",
+    "created": "2026-10-08T11:16:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:16:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Shop > Packages] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t18",
+    "projectId": "smp-proj",
+    "screen": "Shop",
+    "feature": "Packages",
+    "type": "네트워크 테스트",
+    "name": "Network drop during payment",
+    "tester": "Minjun",
+    "steps": "Block the network during payment, then restore it",
+    "expected": "Granted exactly once with no duplicates",
+    "version": "1.0",
+    "created": "2026-10-08T11:17:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:17:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Shop > Packages] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t19",
+    "projectId": "smp-proj",
+    "screen": "Shop",
+    "feature": "Daily Shop",
+    "type": "기능 테스트",
+    "name": "Daily shop refresh",
+    "tester": "Minjun",
+    "steps": "Check the daily shop after midnight",
+    "expected": "The item list and purchase limits are reset",
+    "version": "1.0",
+    "created": "2026-10-08T11:18:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:18:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Shop > Daily Shop] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Fail"
+   },
+   {
+    "id": "smp-t20",
+    "projectId": "smp-proj",
+    "screen": "Shop",
+    "feature": "Refund / Restore",
+    "type": "보안 테스트",
+    "name": "Restore purchase history",
+    "tester": "Minjun",
+    "steps": "Select [Restore Purchases]",
+    "expected": "Previous purchases are restored without duplicate rewards",
+    "version": "1.0",
+    "created": "2026-10-08T11:19:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:19:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Shop > Refund / Restore] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Blocked"
+   },
+   {
+    "id": "smp-t21",
+    "projectId": "smp-proj",
+    "screen": "Inventory",
+    "feature": "Equipment",
+    "type": "기능 테스트",
+    "name": "Equip / unequip gear",
+    "tester": "Minjun",
+    "steps": "Hero details → equip then unequip gear",
+    "expected": "Stats apply immediately and revert on unequip",
+    "version": "1.0",
+    "created": "2026-10-08T11:20:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:20:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Inventory > Equipment] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t22",
+    "projectId": "smp-proj",
+    "screen": "Inventory",
+    "feature": "Items",
+    "type": "UI 테스트",
+    "name": "Inventory sorting",
+    "tester": "Minjun",
+    "steps": "Change the sort criteria (rarity / quantity / newest)",
+    "expected": "Items are sorted as selected and the scroll position is kept",
+    "version": "1.0",
+    "created": "2026-10-08T11:21:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:21:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Inventory > Items] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t23",
+    "projectId": "smp-proj",
+    "screen": "Settings",
+    "feature": "Sound",
+    "type": "기능 테스트",
+    "name": "Volume control and mute",
+    "tester": "Minjun",
+    "steps": "Adjust the music and sound-effect sliders",
+    "expected": "Applies immediately and persists after relaunch",
+    "version": "1.0",
+    "created": "2026-10-08T11:22:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:22:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Settings > Sound] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Pass"
+   },
+   {
+    "id": "smp-t24",
+    "projectId": "smp-proj",
+    "screen": "Settings",
+    "feature": "Account",
+    "type": "보안 테스트",
+    "name": "Account deletion confirmation",
+    "tester": "Minjun",
+    "steps": "Settings → Account → select Delete Account",
+    "expected": "A confirmation popup appears and data is kept on cancel",
+    "version": "1.0",
+    "created": "2026-10-08T11:23:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:23:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Settings > Account] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Fail"
+   },
+   {
+    "id": "smp-t25",
+    "projectId": "smp-proj",
+    "screen": "Settings",
+    "feature": "Language",
+    "type": "UI 테스트",
+    "name": "Change language",
+    "tester": "Minjun",
+    "steps": "Change the language from Korean to English",
+    "expected": "All screen text changes and the layout does not break",
+    "version": "1.0",
+    "created": "2026-10-08T11:24:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-08T11:24:00.000Z",
+      "action": "테스트 케이스 등록",
+      "detail": "[Settings > Language] created",
+      "version": "1.0"
+     }
+    ],
+    "status": "Fail"
+   }
+  ],
+  "testRuns": [
+   {
+    "id": "smp-run01",
+    "testId": "smp-t01",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:00:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run02",
+    "testId": "smp-t02",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:01:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run03",
+    "testId": "smp-t03",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:02:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run04",
+    "testId": "smp-t04",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:03:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run05",
+    "testId": "smp-t05",
+    "projectId": "smp-proj",
+    "status": "Fail",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:04:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run06",
+    "testId": "smp-t06",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:05:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run07",
+    "testId": "smp-t07",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:06:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run08",
+    "testId": "smp-t08",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:07:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run09",
+    "testId": "smp-t09",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:08:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run10",
+    "testId": "smp-t10",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:09:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run11",
+    "testId": "smp-t11",
+    "projectId": "smp-proj",
+    "status": "Fail",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:10:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run12",
+    "testId": "smp-t12",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:11:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run13",
+    "testId": "smp-t13",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:12:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run14",
+    "testId": "smp-t14",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:13:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run15",
+    "testId": "smp-t15",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:14:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run16",
+    "testId": "smp-t16",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:15:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run17",
+    "testId": "smp-t17",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:16:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run18",
+    "testId": "smp-t18",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:17:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run19",
+    "testId": "smp-t19",
+    "projectId": "smp-proj",
+    "status": "Fail",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:18:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run20",
+    "testId": "smp-t20",
+    "projectId": "smp-proj",
+    "status": "Blocked",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:19:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run21",
+    "testId": "smp-t21",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:20:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run22",
+    "testId": "smp-t22",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:21:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run23",
+    "testId": "smp-t23",
+    "projectId": "smp-proj",
+    "status": "Pass",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:22:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run24",
+    "testId": "smp-t24",
+    "projectId": "smp-proj",
+    "status": "Fail",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:23:00.000Z",
+    "isSample": false
+   },
+   {
+    "id": "smp-run25",
+    "testId": "smp-t25",
+    "projectId": "smp-proj",
+    "status": "Fail",
+    "tester": "Minjun",
+    "comment": "",
+    "date": "2026-11-11T11:24:00.000Z",
+    "isSample": false
+   }
+  ],
+  "executionRuns": [],
+  "bugs": [
+   {
+    "id": "smp-bug01",
+    "projectId": "smp-proj",
+    "testId": "smp-t03",
+    "title": "Error popup text is empty when the network drops during login",
+    "severity": "Minor",
+    "priority": "P3 (Normal)",
+    "category": "UI/UX",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v0.9.0",
+    "buildId": "smp-b1",
+    "desc": "Steps: Airplane mode right after the login request\nExpected: Error message is shown\nActual: Only an empty popup is shown",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Closed",
+    "created": "2026-10-14T14:01:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-14T14:01:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     },
+     {
+      "date": "2026-10-14T17:01:00.000Z",
+      "action": "상태 변경",
+      "detail": "Open → Fixed (fix build: v0.9.5)"
+     },
+     {
+      "date": "2026-10-14T18:01:00.000Z",
+      "action": "재검증 완료",
+      "detail": "Re-verification Pass → set to Closed (fix build: v0.9.5)"
+     }
+    ],
+    "fixedBuildId": "smp-b2",
+    "fixedBuildVersion": "v0.9.5",
+    "reverifyStatus": "재검증 Pass"
+   },
+   {
+    "id": "smp-bug02",
+    "projectId": "smp-proj",
+    "testId": "smp-t07",
+    "title": "Star rating is fixed at 2 stars after winning Stage 1-1",
+    "severity": "Major",
+    "priority": "P2 (High)",
+    "category": "전투/게임플레이",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v0.9.0",
+    "buildId": "smp-b1",
+    "desc": "Steps: Clear 1-1 (no damage)\nExpected: 3 stars\nActual: 2 stars",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Closed",
+    "created": "2026-10-15T14:02:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-15T14:02:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     },
+     {
+      "date": "2026-10-15T17:02:00.000Z",
+      "action": "상태 변경",
+      "detail": "Open → Fixed (fix build: v0.9.5)"
+     },
+     {
+      "date": "2026-10-15T18:02:00.000Z",
+      "action": "재검증 완료",
+      "detail": "Re-verification Pass → set to Closed (fix build: v0.9.5)"
+     }
+    ],
+    "fixedBuildId": "smp-b2",
+    "fixedBuildVersion": "v0.9.5",
+    "reverifyStatus": "재검증 Pass"
+   },
+   {
+    "id": "smp-bug03",
+    "projectId": "smp-proj",
+    "testId": "smp-t09",
+    "title": "Ultimate is sometimes not used during auto battle",
+    "severity": "Major",
+    "priority": "P2 (High)",
+    "category": "전투/게임플레이",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v0.9.0",
+    "buildId": "smp-b1",
+    "desc": "Steps: Battle for 5+ minutes with AUTO ON\nActual: Ultimate is intermittently not used",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Closed",
+    "created": "2026-10-16T14:03:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-16T14:03:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     },
+     {
+      "date": "2026-10-16T17:03:00.000Z",
+      "action": "상태 변경",
+      "detail": "Open → Fixed (fix build: v0.9.5)"
+     },
+     {
+      "date": "2026-10-16T18:03:00.000Z",
+      "action": "재검증 완료",
+      "detail": "Re-verification Pass → set to Closed (fix build: v0.9.5)"
+     }
+    ],
+    "fixedBuildId": "smp-b2",
+    "fixedBuildVersion": "v0.9.5",
+    "reverifyStatus": "재검증 Pass"
+   },
+   {
+    "id": "smp-bug04",
+    "projectId": "smp-proj",
+    "testId": "smp-t10",
+    "title": "Sound effects play twice at 3x speed",
+    "severity": "Trivial",
+    "priority": "P4 (Low)",
+    "category": "사운드/아트",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v0.9.0",
+    "buildId": "smp-b1",
+    "desc": "Steps: Battle at 3x speed\nActual: Hit sounds overlap",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Closed",
+    "created": "2026-10-17T14:04:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-17T14:04:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     },
+     {
+      "date": "2026-10-17T17:04:00.000Z",
+      "action": "상태 변경",
+      "detail": "Open → Fixed (fix build: v0.9.5)"
+     },
+     {
+      "date": "2026-10-17T18:04:00.000Z",
+      "action": "재검증 완료",
+      "detail": "Re-verification Pass → set to Closed (fix build: v0.9.5)"
+     }
+    ],
+    "fixedBuildId": "smp-b2",
+    "fixedBuildVersion": "v0.9.5",
+    "reverifyStatus": "재검증 Pass"
+   },
+   {
+    "id": "smp-bug05",
+    "projectId": "smp-proj",
+    "testId": "smp-t11",
+    "title": "Skill cooldown end time does not match the display",
+    "severity": "Minor",
+    "priority": "P3 (Normal)",
+    "category": "UI/UX",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v0.9.5",
+    "buildId": "smp-b2",
+    "desc": "Steps: Use a skill and watch the cooldown\nExpected: Activates at 0s\nActual: Activates about 0.5s late\nStill reproduces in RC1 re-verification",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Open",
+    "created": "2026-10-27T14:05:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-27T14:05:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     },
+     {
+      "date": "2026-10-27T17:05:00.000Z",
+      "action": "상태 변경",
+      "detail": "Open → Fixed (fix build: v1.0.0-RC1)"
+     },
+     {
+      "date": "2026-11-12T10:05:00.000Z",
+      "action": "재검증 실패",
+      "detail": "Re-verification failed → reopened as Open (fix build: v1.0.0-RC1)"
+     }
+    ],
+    "fixedBuildId": "smp-b3",
+    "fixedBuildVersion": "v1.0.0-RC1",
+    "reverifyStatus": "재실패"
+   },
+   {
+    "id": "smp-bug06",
+    "projectId": "smp-proj",
+    "testId": "smp-t15",
+    "title": "Summon pity counter resets after reconnecting",
+    "severity": "Critical",
+    "priority": "P1 (Urgent)",
+    "category": "데이터/기획",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v0.9.5",
+    "buildId": "smp-b2",
+    "desc": "Steps: Relaunch the app after 30 summons\nExpected: Count is kept\nActual: Reset to 0",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Fixed",
+    "created": "2026-10-27T14:06:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-27T14:06:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     },
+     {
+      "date": "2026-10-27T17:06:00.000Z",
+      "action": "상태 변경",
+      "detail": "Open → Fixed (fix build: v1.0.0-RC1)"
+     },
+     {
+      "date": "2026-10-27T18:06:00.000Z",
+      "action": "재검증 완료",
+      "detail": "Re-verification Pass (fix build: v1.0.0-RC1)"
+     }
+    ],
+    "fixedBuildId": "smp-b3",
+    "fixedBuildVersion": "v1.0.0-RC1",
+    "reverifyStatus": "재검증 Pass"
+   },
+   {
+    "id": "smp-bug07",
+    "projectId": "smp-proj",
+    "testId": "smp-t18",
+    "title": "Diamonds are granted twice when the network recovers during payment",
+    "severity": "Critical",
+    "priority": "P1 (Urgent)",
+    "category": "네트워크/서버",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v0.9.5",
+    "buildId": "smp-b2",
+    "desc": "Steps: Block the network during payment, then restore it\nExpected: Granted once\nActual: Granted twice",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Fixed",
+    "created": "2026-10-28T14:07:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-28T14:07:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     },
+     {
+      "date": "2026-10-28T17:07:00.000Z",
+      "action": "상태 변경",
+      "detail": "Open → Fixed (fix build: v1.0.0-RC1)"
+     },
+     {
+      "date": "2026-10-28T18:07:00.000Z",
+      "action": "재검증 완료",
+      "detail": "Re-verification Pass (fix build: v1.0.0-RC1)"
+     }
+    ],
+    "fixedBuildId": "smp-b3",
+    "fixedBuildVersion": "v1.0.0-RC1",
+    "reverifyStatus": "재검증 Pass"
+   },
+   {
+    "id": "smp-bug08",
+    "projectId": "smp-proj",
+    "testId": "smp-t24",
+    "title": "Cancelling account deletion logs the user out",
+    "severity": "Major",
+    "priority": "P2 (High)",
+    "category": "기타",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v0.9.5",
+    "buildId": "smp-b2",
+    "desc": "Steps: Select [Cancel] in the deletion popup\nExpected: Stay on the settings screen\nActual: Moved to the login screen",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "In Progress",
+    "created": "2026-10-29T14:08:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-10-29T14:08:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     },
+     {
+      "date": "2026-10-29T16:08:00.000Z",
+      "action": "상태 변경",
+      "detail": "Open → In Progress"
+     }
+    ]
+   },
+   {
+    "id": "smp-bug09",
+    "projectId": "smp-proj",
+    "testId": "smp-t05",
+    "title": "Mailbox expiring-soon label updates one day late",
+    "severity": "Minor",
+    "priority": "P3 (Normal)",
+    "category": "데이터/기획",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v1.0.0-RC1",
+    "buildId": "smp-b3",
+    "desc": "Steps: Check mail expiring at D-1\nActual: Shown as D-2",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Open",
+    "created": "2026-11-10T14:09:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-11-10T14:09:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     }
+    ]
+   },
+   {
+    "id": "smp-bug10",
+    "projectId": "smp-proj",
+    "testId": null,
+    "title": "5-star hero names are truncated on the summon result screen",
+    "severity": "Trivial",
+    "priority": "P4 (Low)",
+    "category": "UI/UX",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v1.0.0-RC1",
+    "buildId": "smp-b3",
+    "desc": "Steps: Summon a 5-star hero with a long name\nActual: Name is ellipsized and cannot be read in full",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Open",
+    "created": "2026-11-10T14:10:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-11-10T14:10:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     }
+    ]
+   },
+   {
+    "id": "smp-bug11",
+    "projectId": "smp-proj",
+    "testId": "smp-t25",
+    "title": "Shop button text overflows after switching to English",
+    "severity": "Minor",
+    "priority": "P3 (Normal)",
+    "category": "UI/UX",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v1.0.0-RC1",
+    "buildId": "smp-b3",
+    "desc": "Steps: Change the language to English → enter the shop\nActual: [Purchase Restore] text overflows the button",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Open",
+    "created": "2026-11-11T14:11:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-11-11T14:11:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     }
+    ]
+   },
+   {
+    "id": "smp-bug12",
+    "projectId": "smp-proj",
+    "testId": "smp-t19",
+    "title": "Purchase count shows the previous value right after the daily shop refresh",
+    "severity": "Major",
+    "priority": "P2 (High)",
+    "category": "데이터/기획",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v1.0.0-RC1",
+    "buildId": "smp-b3",
+    "desc": "Steps: Enter the daily shop right after midnight\nActual: Yesterday's purchase count is kept; normal after re-entering",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Open",
+    "created": "2026-11-11T14:12:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-11-11T14:12:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     }
+    ]
+   },
+   {
+    "id": "smp-bug13",
+    "projectId": "smp-proj",
+    "testId": null,
+    "title": "Scroll jumps to the top when the inventory sort changes",
+    "severity": "Trivial",
+    "priority": "P4 (Low)",
+    "category": "UI/UX",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v1.0.0-RC1",
+    "buildId": "smp-b3",
+    "desc": "Steps: Change the sort criteria from the bottom of the inventory\nActual: Scroll jumps to the very top",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Open",
+    "created": "2026-11-12T14:13:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-11-12T14:13:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     }
+    ]
+   },
+   {
+    "id": "smp-bug14",
+    "projectId": "smp-proj",
+    "testId": null,
+    "title": "Some receipts are missing from the list right after restoring purchases",
+    "severity": "Major",
+    "priority": "P2 (High)",
+    "category": "네트워크/서버",
+    "reporter": "Minjun",
+    "assignee": "Seoyeon",
+    "buildVersion": "v1.0.0-RC1",
+    "buildId": "smp-b3",
+    "desc": "Steps: Check history right after restoring purchases\nActual: Some are missing until refresh",
+    "attachment": null,
+    "attachmentName": "",
+    "status": "Open",
+    "created": "2026-11-12T14:14:00.000Z",
+    "isSample": false,
+    "history": [
+     {
+      "date": "2026-11-12T14:14:00.000Z",
+      "action": "결함 등록",
+      "detail": "Status: initially registered as Open"
+     }
+    ]
+   }
+  ],
+  "dataRuns": [],
+  "apiRuns": [],
+  "devices": [],
+  "members": [],
+  "executionSuites": [
+   {
+    "id": "smp-s1",
+    "projectId": "smp-proj",
+    "name": "Beta Feature Test (v0.9.5)",
+    "buildVersion": "v0.9.5",
+    "buildId": "smp-b2",
+    "testCases": [
+     {
+      "id": "smp-s1-c01",
+      "originalTestId": "smp-t01",
+      "projectId": "smp-proj",
+      "screen": "Login",
+      "feature": "Guest Login",
+      "type": "기능 테스트",
+      "name": "Start as a new guest",
+      "steps": "Launch app → select [Start as Guest]",
+      "expected": "Enters the tutorial and a guest account is created",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:00:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:00:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c02",
+      "originalTestId": "smp-t02",
+      "projectId": "smp-proj",
+      "screen": "Login",
+      "feature": "Social Login",
+      "type": "기능 테스트",
+      "name": "Log in with Google account",
+      "steps": "Select [Log in with Google] and authenticate",
+      "expected": "Enters the lobby and existing progress data is loaded",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:01:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:01:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c03",
+      "originalTestId": "smp-t03",
+      "projectId": "smp-proj",
+      "screen": "Login",
+      "feature": "Social Login",
+      "type": "네트워크 테스트",
+      "name": "Network drop during login",
+      "steps": "Switch to airplane mode right after the login request",
+      "expected": "An error popup and a retry button are shown",
+      "status": "Fail",
+      "tester": "Minjun",
+      "comment": "Error popup text missing",
+      "version": "1.0",
+      "created": "2026-10-08T11:02:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:02:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Fail",
+        "version": "1.0"
+       }
+      ],
+      "failBuildVersion": "v0.9.5",
+      "failBuildId": "smp-b2",
+      "failSeverity": "Minor",
+      "actualResult": "Only an empty popup is shown"
+     },
+     {
+      "id": "smp-s1-c04",
+      "originalTestId": "smp-t04",
+      "projectId": "smp-proj",
+      "screen": "Lobby",
+      "feature": "Main Screen",
+      "type": "UI 테스트",
+      "name": "Check currency display",
+      "steps": "Enter the lobby and check the top currencies (gold, diamonds)",
+      "expected": "Amounts match the server values and unit formatting is correct",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:03:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:03:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c05",
+      "originalTestId": "smp-t05",
+      "projectId": "smp-proj",
+      "screen": "Lobby",
+      "feature": "Mailbox",
+      "type": "기능 테스트",
+      "name": "Claim all mail",
+      "steps": "Mailbox → select [Claim All]",
+      "expected": "All claimable rewards are granted and the list refreshes",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:04:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:04:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c06",
+      "originalTestId": "smp-t06",
+      "projectId": "smp-proj",
+      "screen": "Lobby",
+      "feature": "Attendance Rewards",
+      "type": "기능 테스트",
+      "name": "Claim daily attendance reward",
+      "steps": "Select [Claim] in the attendance reward popup",
+      "expected": "Today's reward is granted only once and tomorrow's becomes active",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:05:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:05:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c07",
+      "originalTestId": "smp-t07",
+      "projectId": "smp-proj",
+      "screen": "Battle",
+      "feature": "Stage Progress",
+      "type": "전투 테스트",
+      "name": "Clear Stage 1-1",
+      "steps": "Enter Stage 1-1 and finish the battle",
+      "expected": "After the victory scene, star rating and rewards are granted",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:06:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:06:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c08",
+      "originalTestId": "smp-t08",
+      "projectId": "smp-proj",
+      "screen": "Battle",
+      "feature": "Stage Progress",
+      "type": "전투 테스트",
+      "name": "Retry after defeat",
+      "steps": "End the battle with all heroes defeated",
+      "expected": "The defeat screen appears and [Retry] works",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:07:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:07:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c09",
+      "originalTestId": "smp-t09",
+      "projectId": "smp-proj",
+      "screen": "Battle",
+      "feature": "Auto Battle",
+      "type": "기능 테스트",
+      "name": "Auto battle ON/OFF",
+      "steps": "Toggle the [AUTO] button during battle",
+      "expected": "Skills are used automatically when ON and switch to manual when OFF",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:08:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:08:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c10",
+      "originalTestId": "smp-t10",
+      "projectId": "smp-proj",
+      "screen": "Battle",
+      "feature": "Speed-up",
+      "type": "기능 테스트",
+      "name": "Change battle speed",
+      "steps": "Select the speed button in order 1x → 2x → 3x",
+      "expected": "Battle speed changes and the setting persists in the next battle",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:09:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:09:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c11",
+      "originalTestId": "smp-t11",
+      "projectId": "smp-proj",
+      "screen": "Battle",
+      "feature": "Skills",
+      "type": "전투 테스트",
+      "name": "Skill cooldown display",
+      "steps": "Use a skill and check the cooldown",
+      "expected": "The cooldown is displayed and the skill is reusable after it ends",
+      "status": "Fail",
+      "tester": "Minjun",
+      "comment": "Cooldown end time mismatch",
+      "version": "1.0",
+      "created": "2026-10-08T11:10:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:10:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Fail",
+        "version": "1.0"
+       }
+      ],
+      "failBuildVersion": "v0.9.5",
+      "failBuildId": "smp-b2",
+      "failSeverity": "Minor",
+      "actualResult": "Still reproduces in RC1 re-verification"
+     },
+     {
+      "id": "smp-s1-c12",
+      "originalTestId": "smp-t12",
+      "projectId": "smp-proj",
+      "screen": "Battle",
+      "feature": "Skills",
+      "type": "전투 테스트",
+      "name": "Ultimate gauge charging",
+      "steps": "Charge the gauge with normal attacks and taking hits",
+      "expected": "The gauge increases as specified and the ultimate activates when full",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:11:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:11:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c13",
+      "originalTestId": "smp-t13",
+      "projectId": "smp-proj",
+      "screen": "Gacha",
+      "feature": "Summon",
+      "type": "기능 테스트",
+      "name": "Normal summon x1",
+      "steps": "Perform one normal summon",
+      "expected": "Currency is deducted and one hero is obtained",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:12:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:12:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c14",
+      "originalTestId": "smp-t14",
+      "projectId": "smp-proj",
+      "screen": "Gacha",
+      "feature": "Summon",
+      "type": "기능 테스트",
+      "name": "Premium summon x10",
+      "steps": "Perform ten premium summons",
+      "expected": "Currency is deducted exactly and ten results are shown",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:13:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:13:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c15",
+      "originalTestId": "smp-t15",
+      "projectId": "smp-proj",
+      "screen": "Gacha",
+      "feature": "Pity System",
+      "type": "데이터 테스트",
+      "name": "Pity counter accumulation",
+      "steps": "Repeat summons and check the pity counter",
+      "expected": "The count accumulates exactly and persists after reconnecting",
+      "status": "Fail",
+      "tester": "Minjun",
+      "comment": "Pity counter reset after reconnecting",
+      "version": "1.0",
+      "created": "2026-10-08T11:14:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:14:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Fail",
+        "version": "1.0"
+       }
+      ],
+      "failBuildVersion": "v0.9.5",
+      "failBuildId": "smp-b2",
+      "failSeverity": "Critical",
+      "actualResult": "Reset to 0"
+     },
+     {
+      "id": "smp-s1-c16",
+      "originalTestId": "smp-t16",
+      "projectId": "smp-proj",
+      "screen": "Gacha",
+      "feature": "Summon",
+      "type": "UI 테스트",
+      "name": "Skip summon animation",
+      "steps": "Select [SKIP] during the summon animation",
+      "expected": "The animation is skipped and the result screen appears immediately",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:15:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:15:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c17",
+      "originalTestId": "smp-t17",
+      "projectId": "smp-proj",
+      "screen": "Shop",
+      "feature": "Packages",
+      "type": "기능 테스트",
+      "name": "Buy a diamond package",
+      "steps": "Shop → select a diamond package → proceed to payment (test mode)",
+      "expected": "Diamonds are granted after payment and the receipt is recorded",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:16:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:16:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c18",
+      "originalTestId": "smp-t18",
+      "projectId": "smp-proj",
+      "screen": "Shop",
+      "feature": "Packages",
+      "type": "네트워크 테스트",
+      "name": "Network drop during payment",
+      "steps": "Block the network during payment, then restore it",
+      "expected": "Granted exactly once with no duplicates",
+      "status": "Fail",
+      "tester": "Minjun",
+      "comment": "Duplicate grant occurred",
+      "version": "1.0",
+      "created": "2026-10-08T11:17:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:17:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Fail",
+        "version": "1.0"
+       }
+      ],
+      "failBuildVersion": "v0.9.5",
+      "failBuildId": "smp-b2",
+      "failSeverity": "Critical",
+      "actualResult": "Granted twice"
+     },
+     {
+      "id": "smp-s1-c19",
+      "originalTestId": "smp-t19",
+      "projectId": "smp-proj",
+      "screen": "Shop",
+      "feature": "Daily Shop",
+      "type": "기능 테스트",
+      "name": "Daily shop refresh",
+      "steps": "Check the daily shop after midnight",
+      "expected": "The item list and purchase limits are reset",
+      "status": "N/A",
+      "tester": "Minjun",
+      "comment": "Not in scope for this build",
+      "version": "1.0",
+      "created": "2026-10-08T11:18:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:18:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: N/A",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c20",
+      "originalTestId": "smp-t20",
+      "projectId": "smp-proj",
+      "screen": "Shop",
+      "feature": "Refund / Restore",
+      "type": "보안 테스트",
+      "name": "Restore purchase history",
+      "steps": "Select [Restore Purchases]",
+      "expected": "Previous purchases are restored without duplicate rewards",
+      "status": "Blocked",
+      "tester": "Minjun",
+      "comment": "On hold due to delayed test account setup",
+      "version": "1.0",
+      "created": "2026-10-08T11:19:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:19:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Blocked",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c21",
+      "originalTestId": "smp-t21",
+      "projectId": "smp-proj",
+      "screen": "Inventory",
+      "feature": "Equipment",
+      "type": "기능 테스트",
+      "name": "Equip / unequip gear",
+      "steps": "Hero details → equip then unequip gear",
+      "expected": "Stats apply immediately and revert on unequip",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:20:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:20:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c22",
+      "originalTestId": "smp-t22",
+      "projectId": "smp-proj",
+      "screen": "Inventory",
+      "feature": "Items",
+      "type": "UI 테스트",
+      "name": "Inventory sorting",
+      "steps": "Change the sort criteria (rarity / quantity / newest)",
+      "expected": "Items are sorted as selected and the scroll position is kept",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:21:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:21:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c23",
+      "originalTestId": "smp-t23",
+      "projectId": "smp-proj",
+      "screen": "Settings",
+      "feature": "Sound",
+      "type": "기능 테스트",
+      "name": "Volume control and mute",
+      "steps": "Adjust the music and sound-effect sliders",
+      "expected": "Applies immediately and persists after relaunch",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:22:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:22:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s1-c24",
+      "originalTestId": "smp-t24",
+      "projectId": "smp-proj",
+      "screen": "Settings",
+      "feature": "Account",
+      "type": "보안 테스트",
+      "name": "Account deletion confirmation",
+      "steps": "Settings → Account → select Delete Account",
+      "expected": "A confirmation popup appears and data is kept on cancel",
+      "status": "Fail",
+      "tester": "Minjun",
+      "comment": "Logged out when deletion is cancelled",
+      "version": "1.0",
+      "created": "2026-10-08T11:23:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:23:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Fail",
+        "version": "1.0"
+       }
+      ],
+      "failBuildVersion": "v0.9.5",
+      "failBuildId": "smp-b2",
+      "failSeverity": "Major",
+      "actualResult": "Moved to the login screen"
+     },
+     {
+      "id": "smp-s1-c25",
+      "originalTestId": "smp-t25",
+      "projectId": "smp-proj",
+      "screen": "Settings",
+      "feature": "Language",
+      "type": "UI 테스트",
+      "name": "Change language",
+      "steps": "Change the language from Korean to English",
+      "expected": "All screen text changes and the layout does not break",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:24:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-10-27T10:24:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     }
+    ],
+    "created": "2026-10-27T09:00:00.000Z",
+    "buildRounds": [],
+    "history": []
+   },
+   {
+    "id": "smp-s2",
+    "projectId": "smp-proj",
+    "name": "RC1 Regression Test (v1.0.0-RC1)",
+    "buildVersion": "v1.0.0-RC1",
+    "buildId": "smp-b3",
+    "testCases": [
+     {
+      "id": "smp-s2-c03",
+      "originalTestId": "smp-t03",
+      "projectId": "smp-proj",
+      "screen": "Login",
+      "feature": "Social Login",
+      "type": "네트워크 테스트",
+      "name": "Network drop during login",
+      "steps": "Switch to airplane mode right after the login request",
+      "expected": "An error popup and a retry button are shown",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "Fix confirmed",
+      "version": "1.0",
+      "created": "2026-10-08T11:02:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-11-11T10:02:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s2-c15",
+      "originalTestId": "smp-t15",
+      "projectId": "smp-proj",
+      "screen": "Gacha",
+      "feature": "Pity System",
+      "type": "데이터 테스트",
+      "name": "Pity counter accumulation",
+      "steps": "Repeat summons and check the pity counter",
+      "expected": "The count accumulates exactly and persists after reconnecting",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:14:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-11-11T10:14:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s2-c18",
+      "originalTestId": "smp-t18",
+      "projectId": "smp-proj",
+      "screen": "Shop",
+      "feature": "Packages",
+      "type": "네트워크 테스트",
+      "name": "Network drop during payment",
+      "steps": "Block the network during payment, then restore it",
+      "expected": "Granted exactly once with no duplicates",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "Fix confirmed",
+      "version": "1.0",
+      "created": "2026-10-08T11:17:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-11-11T10:17:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s2-c01",
+      "originalTestId": "smp-t01",
+      "projectId": "smp-proj",
+      "screen": "Login",
+      "feature": "Guest Login",
+      "type": "기능 테스트",
+      "name": "Start as a new guest",
+      "steps": "Launch app → select [Start as Guest]",
+      "expected": "Enters the tutorial and a guest account is created",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:00:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-11-11T10:00:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s2-c07",
+      "originalTestId": "smp-t07",
+      "projectId": "smp-proj",
+      "screen": "Battle",
+      "feature": "Stage Progress",
+      "type": "전투 테스트",
+      "name": "Clear Stage 1-1",
+      "steps": "Enter Stage 1-1 and finish the battle",
+      "expected": "After the victory scene, star rating and rewards are granted",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:06:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-11-11T10:06:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s2-c14",
+      "originalTestId": "smp-t14",
+      "projectId": "smp-proj",
+      "screen": "Gacha",
+      "feature": "Summon",
+      "type": "기능 테스트",
+      "name": "Premium summon x10",
+      "steps": "Perform ten premium summons",
+      "expected": "Currency is deducted exactly and ten results are shown",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:13:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-11-11T10:13:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s2-c09",
+      "originalTestId": "smp-t09",
+      "projectId": "smp-proj",
+      "screen": "Battle",
+      "feature": "Auto Battle",
+      "type": "기능 테스트",
+      "name": "Auto battle ON/OFF",
+      "steps": "Toggle the [AUTO] button during battle",
+      "expected": "Skills are used automatically when ON and switch to manual when OFF",
+      "status": "Pass",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:08:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-11-11T10:08:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Pass",
+        "version": "1.0"
+       }
+      ]
+     },
+     {
+      "id": "smp-s2-c11",
+      "originalTestId": "smp-t11",
+      "projectId": "smp-proj",
+      "screen": "Battle",
+      "feature": "Skills",
+      "type": "전투 테스트",
+      "name": "Skill cooldown display",
+      "steps": "Use a skill and check the cooldown",
+      "expected": "The cooldown is displayed and the skill is reusable after it ends",
+      "status": "Fail",
+      "tester": "Minjun",
+      "comment": "Still reproduces in RC1",
+      "version": "1.0",
+      "created": "2026-10-08T11:10:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-11-11T10:10:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Fail",
+        "version": "1.0"
+       }
+      ],
+      "failBuildVersion": "v1.0.0-RC1",
+      "failBuildId": "smp-b3",
+      "failSeverity": "Minor"
+     },
+     {
+      "id": "smp-s2-c24",
+      "originalTestId": "smp-t24",
+      "projectId": "smp-proj",
+      "screen": "Settings",
+      "feature": "Account",
+      "type": "보안 테스트",
+      "name": "Account deletion confirmation",
+      "steps": "Settings → Account → select Delete Account",
+      "expected": "A confirmation popup appears and data is kept on cancel",
+      "status": "Fail",
+      "tester": "Minjun",
+      "comment": "Still reproduces in RC1",
+      "version": "1.0",
+      "created": "2026-10-08T11:23:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-11-11T10:23:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Fail",
+        "version": "1.0"
+       }
+      ],
+      "failBuildVersion": "v1.0.0-RC1",
+      "failBuildId": "smp-b3",
+      "failSeverity": "Major"
+     },
+     {
+      "id": "smp-s2-c05",
+      "originalTestId": "smp-t05",
+      "projectId": "smp-proj",
+      "screen": "Lobby",
+      "feature": "Mailbox",
+      "type": "기능 테스트",
+      "name": "Claim all mail",
+      "steps": "Mailbox → select [Claim All]",
+      "expected": "All claimable rewards are granted and the list refreshes",
+      "status": "Fail",
+      "tester": "Minjun",
+      "comment": "Still reproduces in RC1",
+      "version": "1.0",
+      "created": "2026-10-08T11:04:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-11-11T10:04:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Fail",
+        "version": "1.0"
+       }
+      ],
+      "failBuildVersion": "v1.0.0-RC1",
+      "failBuildId": "smp-b3",
+      "failSeverity": "Minor"
+     },
+     {
+      "id": "smp-s2-c25",
+      "originalTestId": "smp-t25",
+      "projectId": "smp-proj",
+      "screen": "Settings",
+      "feature": "Language",
+      "type": "UI 테스트",
+      "name": "Change language",
+      "steps": "Change the language from Korean to English",
+      "expected": "All screen text changes and the layout does not break",
+      "status": "Fail",
+      "tester": "Minjun",
+      "comment": "Still reproduces in RC1",
+      "version": "1.0",
+      "created": "2026-10-08T11:24:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-11-11T10:24:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Fail",
+        "version": "1.0"
+       }
+      ],
+      "failBuildVersion": "v1.0.0-RC1",
+      "failBuildId": "smp-b3",
+      "failSeverity": "Minor"
+     },
+     {
+      "id": "smp-s2-c19",
+      "originalTestId": "smp-t19",
+      "projectId": "smp-proj",
+      "screen": "Shop",
+      "feature": "Daily Shop",
+      "type": "기능 테스트",
+      "name": "Daily shop refresh",
+      "steps": "Check the daily shop after midnight",
+      "expected": "The item list and purchase limits are reset",
+      "status": "Fail",
+      "tester": "Minjun",
+      "comment": "Still reproduces in RC1",
+      "version": "1.0",
+      "created": "2026-10-08T11:18:00.000Z",
+      "isSample": false,
+      "history": [
+       {
+        "date": "2026-11-11T10:18:00.000Z",
+        "action": "테스트 결과 입력",
+        "detail": "Status: Fail",
+        "version": "1.0"
+       }
+      ],
+      "failBuildVersion": "v1.0.0-RC1",
+      "failBuildId": "smp-b3",
+      "failSeverity": "Major"
+     },
+     {
+      "id": "smp-s2-c22",
+      "originalTestId": "smp-t22",
+      "projectId": "smp-proj",
+      "screen": "Inventory",
+      "feature": "Items",
+      "type": "UI 테스트",
+      "name": "Inventory sorting",
+      "steps": "Change the sort criteria (rarity / quantity / newest)",
+      "expected": "Items are sorted as selected and the scroll position is kept",
+      "status": "N/T",
+      "tester": "Minjun",
+      "comment": "",
+      "version": "1.0",
+      "created": "2026-10-08T11:21:00.000Z",
+      "isSample": false,
+      "history": []
+     }
+    ],
+    "created": "2026-11-10T09:00:00.000Z",
+    "buildRounds": [],
+    "history": []
+   }
+  ],
+  "qaReports": [],
+  "testPresets": [],
+  "generatorScreens": {},
+  "generatorFeatures": {},
+  "generatorDict": {},
+  "activeProject": "smp-proj",
+  "schemaVersion": 3
+ },
+ "validator": {
+  "store": {},
+  "lastResult": null,
+  "configText": "",
+  "config": null
+ }
+}
